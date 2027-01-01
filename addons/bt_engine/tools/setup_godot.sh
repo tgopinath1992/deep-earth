@@ -18,7 +18,7 @@ if [ "${1:-}" = templates ] && [ ! -f "$T/version.txt" ]; then
 import sys, pathlib
 from remotezip import RemoteZip
 url, out = sys.argv[1], pathlib.Path(sys.argv[2])
-with RemoteZip(url) as z:
+with RemoteZip(url, support_suffix_range=False) as z:
     for n in ("android_debug.apk", "android_release.apk", "android_source.zip", "web_nothreads_release.zip", "version.txt"):
         (out / n).write_bytes(z.read("templates/" + n)); print("template", n)   # zip CRC is checked by read()
 P
