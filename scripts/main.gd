@@ -370,7 +370,7 @@ func _refresh() -> void:
 	where.position.x = world.size.x - where.size.x - 14
 	var m := game.missions.current()
 	var ready := game.missions.is_ready(game.stats)
-	_mission_label.text = BT.t("ui.all_missions") if m.is_empty() else BT.t("mission." + m.id)
+	_mission_label.text = BT.t("ui.all_missions") if m.is_empty() else (BT.t("ui.claim") + " · " if ready else "") + BT.t("mission." + m.id)
 	_mission_bar.value = game.missions.progress(game.stats)
 	_mission_bar.visible = not m.is_empty() and not ready
 	_mission_coin.visible = not m.is_empty()
