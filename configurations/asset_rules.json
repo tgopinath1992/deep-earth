@@ -1,0 +1,9 @@
+{
+ "assets/ores/": {"size": [192, 192], "transparent": true},
+ "assets/finds/": {"size": [288, 288], "transparent": true},
+ "assets/machines/": {"size": [224, 224], "transparent": true},
+ "assets/ui/": {"transparent": true},
+ "assets/rig/": {"transparent": true},
+ "assets/brand/icon.png": {"size": [512, 512]},
+ "assets/brand/icon_192.png": {"size": [192, 192]}
+}

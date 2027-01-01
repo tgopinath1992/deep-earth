@@ -1,0 +1,10 @@
+{
+ "id": "deep-earth", "title": "Deep Earth", "slug": "deep-earth", "order": 1,
+ "tagline": "Dig from the topsoil to the centre of the Earth.",
+ "category": "Progression Universe", "tags": ["Incremental", "Science", "Educational"],
+ "version": "0.1.0", "status": "vertical-slice",
+ "android_package": "com.baniantree.deepearth",
+ "platforms": ["Web", "Android"],
+ "languages": ["en", "ta"],
+ "accessibility": ["Hold to dig", "Less movement", "High contrast", "Larger text", "Keyboard play"]
+}

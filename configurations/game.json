@@ -1,0 +1,80 @@
+{
+ "strata_per_layer": 25,
+ "crystal_power": 0.02, "hp_base": 14, "hp_growth": 1.135,
+ "value_base": 1.2, "value_growth": 1.127,
+ "offline_cap_hours": 8, "offline_efficiency": 0.5,
+ "dynamite_cooldown": 45, "dynamite_seconds": 25,
+ "layers": [
+  {"id": "topsoil", "top_km": 0, "temp_c": 15, "ore": "flint", "tint": "d9a066"},
+  {"id": "sediment", "top_km": 0.01, "temp_c": 20, "ore": "coal", "tint": "f0c070"},
+  {"id": "granite", "top_km": 2, "temp_c": 70, "ore": "gold", "tint": "f2a79b"},
+  {"id": "upper_mantle", "top_km": 35, "temp_c": 600, "ore": "olivine", "tint": "a6d84f"},
+  {"id": "transition", "top_km": 410, "temp_c": 1450, "ore": "wadsleyite", "tint": "5ab4ff"},
+  {"id": "lower_mantle", "top_km": 660, "temp_c": 1650, "ore": "ferropericlase", "tint": "ff7a45"},
+  {"id": "outer_core", "top_km": 2891, "temp_c": 3900, "ore": "liquid_iron", "tint": "ffb02e"},
+  {"id": "inner_core", "top_km": 5150, "temp_c": 5200, "ore": "iron_nickel", "tint": "fff0b8"}
+ ],
+ "centre_km": 6371, "centre_temp_c": 5400,
+ "upgrades": [
+  {"id": "pick", "base_cost": 10, "growth": 1.17},
+  {"id": "drill", "base_cost": 20, "growth": 1.17},
+  {"id": "cart", "base_cost": 120, "growth": 1.32},
+  {"id": "scanner", "base_cost": 400, "growth": 1.9, "max_level": 12},
+  {"id": "cooling", "base_cost": 4000, "growth": 2.1, "max_level": 15}
+ ],
+ "machines": [
+  {"id": "mole", "base_cost": 150, "growth": 1.16, "output": 6},
+  {"id": "hammer", "base_cost": 3000, "growth": 1.16, "output": 55},
+  {"id": "laser", "base_cost": 60000, "growth": 1.16, "output": 700},
+  {"id": "thumper", "base_cost": 1500000, "growth": 1.16, "output": 11000},
+  {"id": "plasma", "base_cost": 40000000, "growth": 1.15, "output": 900000}
+ ],
+ "parts": [
+  {"id": "flint_tip", "items": {"flint": 15}, "icon": "flint"},
+  {"id": "coal_boiler", "items": {"coal": 20, "flint": 10}, "icon": "coal"},
+  {"id": "gold_contacts", "items": {"gold": 20, "coal": 10}, "icon": "gold"},
+  {"id": "green_bearings", "items": {"olivine": 20, "gold": 10}, "icon": "olivine"},
+  {"id": "blue_lens", "items": {"wadsleyite": 20, "olivine": 10}, "icon": "wadsleyite"},
+  {"id": "heat_shield", "items": {"ferropericlase": 20, "wadsleyite": 10}, "icon": "ferropericlase"},
+  {"id": "iron_heart", "items": {"liquid_iron": 20, "ferropericlase": 10}, "icon": "liquid_iron"},
+  {"id": "core_frame", "items": {"iron_nickel": 20, "liquid_iron": 10}, "icon": "iron_nickel"}
+ ],
+ "finds": [
+  {"id": "pot", "layer": 0}, {"id": "old_coin", "layer": 0},
+  {"id": "ammonite", "layer": 1}, {"id": "trilobite", "layer": 1},
+  {"id": "amethyst", "layer": 2}, {"id": "smoky_quartz", "layer": 2},
+  {"id": "peridot", "layer": 3}, {"id": "kimberlite", "layer": 3},
+  {"id": "ringwoodite", "layer": 4}, {"id": "hidden_water", "layer": 4},
+  {"id": "bridgmanite", "layer": 5}, {"id": "super_deep", "layer": 5},
+  {"id": "iron_swirl", "layer": 6}, {"id": "magnet", "layer": 6},
+  {"id": "iron_crystal", "layer": 7}, {"id": "heart", "layer": 7}
+ ],
+ "missions": [
+  {"id": "m_tap", "stat": "taps", "goal": 10, "reward": 3},
+  {"id": "m_drill", "stat": "upgrades", "goal": 2, "reward": 4},
+  {"id": "m_strata5", "stat": "strata", "goal": 8, "reward": 5},
+  {"id": "m_find", "stat": "finds", "goal": 1, "reward": 6},
+  {"id": "m_machine", "stat": "machines", "goal": 1, "reward": 6},
+  {"id": "m_craft", "stat": "crafted", "goal": 1, "reward": 8},
+  {"id": "m_crit", "stat": "sparks", "goal": 10, "relative": true, "reward": 8},
+  {"id": "m_sediment", "stat": "deepest", "goal": 25, "reward": 8},
+  {"id": "m_blast", "stat": "blasts", "goal": 3, "relative": true, "reward": 8},
+  {"id": "m_granite", "stat": "deepest", "goal": 50, "reward": 10},
+  {"id": "m_machines20", "stat": "machines", "goal": 20, "reward": 10},
+  {"id": "m_mantle", "stat": "deepest", "goal": 75, "reward": 10},
+  {"id": "m_finds8", "stat": "finds", "goal": 8, "reward": 12},
+  {"id": "m_transition", "stat": "deepest", "goal": 100, "reward": 12},
+  {"id": "m_lower", "stat": "deepest", "goal": 125, "reward": 12},
+  {"id": "m_outer", "stat": "deepest", "goal": 150, "reward": 15},
+  {"id": "m_inner", "stat": "deepest", "goal": 175, "reward": 15},
+  {"id": "m_centre", "stat": "centre", "goal": 1, "reward": 20}
+ ],
+ "achievements": [
+  {"id": "a_taps100", "stat": "taps", "goal": 100}, {"id": "a_taps1000", "stat": "taps", "goal": 1000},
+  {"id": "a_sparks50", "stat": "sparks", "goal": 50}, {"id": "a_blasts25", "stat": "blasts", "goal": 25},
+  {"id": "a_sediment", "stat": "deepest", "goal": 25}, {"id": "a_mantle", "stat": "deepest", "goal": 75},
+  {"id": "a_core", "stat": "deepest", "goal": 150}, {"id": "a_centre", "stat": "centre", "goal": 1},
+  {"id": "a_finds8", "stat": "finds", "goal": 8}, {"id": "a_finds16", "stat": "finds", "goal": 16},
+  {"id": "a_parts8", "stat": "crafted", "goal": 8}, {"id": "a_return", "stat": "returns", "goal": 1}
+ ]
+}
