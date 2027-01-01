@@ -1,0 +1,100 @@
+{
+  "id": "p01",
+  "slug": "deep-earth",
+  "name": "Deep Earth",
+  "tagline": "Dig from the topsoil to the centre of the Earth.",
+  "description": "An incremental drilling game through the Earth's real layers: 200 rock levels, five machines, 16 museum finds with true facts, and 6,371 km to go.",
+  "overview": "Start with a pickaxe and a patch of soil, and finish at the centre of the Earth, 6,371 km down. Tap the rock, hit the glowing weak spots and throw dynamite, then buy a drill motor and machines that dig for you, even while you are away. Every layer, depth and temperature follows the real planet: topsoil, sedimentary rock, granite, three parts of the mantle, the liquid outer core and the solid inner core. Turn ores into permanent parts, keep the rig cool below 35 km, and fill a museum with fossils, crystals and diamonds, each with a short true fact. Once you reach the mantle you can bring core crystals home and dive again, faster. This is an early version: it runs in the browser and has not been tested on many phones yet.",
+  "category": "Progression Universe",
+  "alsoIn": [
+    "Simulation",
+    "Kids & Educational"
+  ],
+  "tags": [
+    "incremental",
+    "idle",
+    "science",
+    "educational",
+    "mining",
+    "geology",
+    "earth"
+  ],
+  "iconImage": "/games/deep-earth/icon.jpg",
+  "coverImage": "/games/deep-earth/card.jpg",
+  "screenshots": [
+    {
+      "src": "/games/deep-earth/screen-desktop.jpg",
+      "alt": "The drill rig in the blue crystals of the transition zone, with the machines list",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/deep-earth/screen-desktop-2.jpg",
+      "alt": "Drilling through the liquid iron of the outer core, with the museum open",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/deep-earth/screen-phone.jpg",
+      "alt": "Deep Earth on a phone, in the transition zone",
+      "kind": "phone"
+    },
+    {
+      "src": "/games/deep-earth/screen-phone-2.jpg",
+      "alt": "Deep Earth on a phone, in the outer core",
+      "kind": "phone"
+    }
+  ],
+  "trailerUrl": null,
+  "gameUrl": "https://deep-earth-web.vercel.app",
+  "googlePlayUrl": null,
+  "appStoreUrl": null,
+  "sourceUrl": "https://github.com/tgopinath1992/deep-earth",
+  "supportUrl": "https://github.com/tgopinath1992/deep-earth/issues/new/choose",
+  "privacyUrl": "/privacy",
+  "version": "0.1.0",
+  "releaseDate": "2027-01-01",
+  "updatedDate": "2027-01-01",
+  "releaseNotes": [
+    "First playable version: the full dive from topsoil to the centre of the Earth."
+  ],
+  "playerMode": [
+    "single"
+  ],
+  "minPlayers": 1,
+  "maxPlayers": 1,
+  "difficulty": "Easy",
+  "difficultyLevels": [],
+  "featured": false,
+  "status": "beta",
+  "forKids": true,
+  "ageRange": "7+",
+  "devices": [
+    "Web",
+    "Mobile web",
+    "Tablet",
+    "Desktop"
+  ],
+  "features": [
+    "Eight real layers of the Earth, with true depths and temperatures",
+    "Glowing weak spots and dynamite for active play",
+    "Five machines that keep digging while you are away",
+    "Eight parts to build from the ores you find",
+    "A museum of 16 finds, each with a true fact",
+    "English and Tamil",
+    "Saves on your device, with no login"
+  ],
+  "howToPlay": [
+    "Tap or hold the rock to dig. Hit the glowing spot for a much bigger hit.",
+    "Spend coins on the drill motor and machines so the rig digs by itself.",
+    "Make parts in the workshop from the ores you collect.",
+    "Below 35 km, buy cooling or the rig slows down.",
+    "From the mantle onward, return to the surface with core crystals and dive again, stronger."
+  ],
+  "accessibility": [
+    "Hold to dig",
+    "Less movement",
+    "High contrast",
+    "Larger text",
+    "Keyboard play"
+  ],
+  "accent": "#FF8A2A"
+}

@@ -12,8 +12,10 @@ Milestone: **Vertical slice, 0.1.0** (2027-01-01)
 | Offline progress, damaged-save recovery | Done |
 | English and Tamil | Done; Tamil needs a native read-through |
 | Accessibility options | Done; not tested with a screen reader |
-| Art and sound | Done for the slice; no store screenshots or trailer |
-| Web and debug APK builds | See the Actions tab for the latest result |
+| Art and sound | Done for the slice, with originals and screenshots; no trailer |
+| Web and debug APK builds | Pass in GitHub Actions |
+| Release AAB | Dry run passes with a throwaway key |
+| Website | Listing in `configurations/website.json`; preview only until approved |
 | Testing on real phones | **Not done** |
 | Play Store release (signing key, privacy policy, listing) | Not started |
 | iOS | Export preset only. Needs a paid Apple Developer account to sign |
