@@ -36,16 +36,16 @@ m = Model('plasma_top', ground=False); m.cyl(.3, .84, (0, 0, -.5), CREAM, top=.2
 # ---- rock: one piece of the wall, drawn in the colour of its layer, and what glows in it ----
 def lump(name, seed, sq=False):
     m = Model(name, ao=.9); R = random.Random(seed)
-    for i in range(7):
-        x = -.78 + .26 * i + R.uniform(-.06, .06); g = R.uniform(.72, 1.0); c = tuple(v * g for v in (1, 1, 1))
-        q = (R.uniform(.34, .5), R.uniform(.38, .56), R.uniform(.36, .52))
-        if sq: m.box((q[0] * 1.5, q[1] * 1.7, q[2] * 1.5), (x, R.uniform(-.05, .15), R.uniform(-.12, .08)), c, bevel=.1, r=(R.uniform(-8, 8), R.uniform(-25, 25), R.uniform(-6, 6)))
-        else: m.ball(q, (x, R.uniform(.3, .78), R.uniform(-.1, .1)), c, lumps=.3, seed=R.randrange(99))
+    for i in range(3):  # a few big plain shapes, so the machines stand out
+        x = -.62 + .62 * i + R.uniform(-.05, .05); g = R.uniform(.88, 1.0); c = tuple(v * g for v in (1, 1, 1))
+        if sq: m.box((.66, 1.04, .62), (x, R.uniform(-.02, .06), R.uniform(-.1, .04)), c, bevel=.1, r=(0, R.uniform(-10, 10), 0))
+        else: m.ball((.46, .56, .42), (x, .5 + R.uniform(-.05, .05), R.uniform(-.06, .04)), c, n=3)
     m.box((1.9, 1.06, .5), (0, 0, -.36), (.62, .62, .62), bevel=.05)
 lump('lump1', 3); lump('lump2', 9); lump('block1', 5, True); lump('block2', 12, True)
 m = Model('seam', ground=False, ao=0); [m.tube([(x - .4, y, .4), (x - .14, y + .16, .48), (x + .1, y - .02, .46), (x + .4, y + .14, .38)], [.02, .06, .05, .012], '#ffffff', n=5, mat=GLOW) for x, y in ((-.3, .3), (.35, .72))]
 m = Model('crust', ground=False, ao=.5)
-for i in range(15): a, r = i * 2.4, .28 * math.sqrt(i); g = .72 + .28 * ((i * 7) % 5) / 4; m.ball((.36, .2, .34), (r * math.cos(a), -.04, r * math.sin(a)), (g, g, g), lumps=.3, seed=i)
+m.cyl(1.0, .14, (0, -.02, 0), '#ffffff', top=.94, n=40, bevel=.05)
+for i in range(5): a = i * 1.26 + .4; m.ball((.24, .1, .2), (.66 * math.cos(a), .1, .66 * math.sin(a)), (.88, .88, .88), n=2)
 m = Model('chunk', ground=False, ao=.5); m.ball((.2, .17, .18), (0, 0, 0), '#ffffff', lumps=.35, seed=4)
 m = Model('crack', ground=False, ao=0); m.poly([(0, 0), (.3, .05), (.55, -.02), (1, .05), (.56, .05), (.32, .13), (.04, .07)], .02, (0, 0, 0), '#ffffff', r=(-90, 0, 0), mat=GLOW)
 def gems(name, c, mat=SHINY, n=6): m = Model(name, ao=.5); [m.cyl(.11 * k, .42 * k, (x, 0, z), c, top=.085 * k, n=6, bevel=0, r=(rx, 0, rz), mat=mat) or m.cyl(.085 * k, .12 * k, (x - math.sin(math.radians(rz)) * .42 * k, .41 * k, z + math.sin(math.radians(rx)) * .42 * k), c, top=.003, n=6, bevel=0, r=(rx, 0, rz), mat=mat) for x, z, k, rx, rz in ((0, 0, 1.3, 0, 0), (.15, .03, .95, 8, -26), (-.16, .04, 1.0, 6, 24), (.02, .15, .8, 28, -4), (.1, -.13, .8, -24, -14), (-.1, -.12, .75, -24, 14))[:n]]
@@ -61,7 +61,7 @@ m = Model('shellfossil', ground=False); P = [((.05 + .035 * t) * math.cos(t), (.
 m = Model('worm'); m.tube([(-.3, .05, 0), (-.1, .16, 0), (.1, .06, 0), (.3, .12, 0)], [.03, .055, .055, .045], '#f09aa0', joint=sway(3)); m.eyes(.02, .16, .05, .015)
 m = Model('hut'); m.box((1.5, .9, 1.2), (0, 0, 0), '#e8b06a', bevel=.05); m.roof((1.7, .7, 1.5), (0, .88, 0), '#c8482e', over=.05); m.box((.36, .6, .06), (.3, 0, .6), '#7a4a2a', bevel=.02); m.box((.36, .32, .06), (-.35, .36, .6), '#bfe8ff', bevel=.02, mat=WINDOW)
 m = Model('crane'); [m.cyl(.06, 3.0, (x, 0, z), HAZARD, n=6) for x in (-.25, .25) for z in (-.25, .25)]; [m.box((.6, .06, .06), (0, .4 + i * .6, z), HAZARD, bevel=.01, r=(0, 0, 18 * (-1) ** i)) for i in range(5) for z in (-.25, .25)]; m.box((.2, .2, 3.2), (0, 3.0, 1.0), HAZARD, bevel=.04); m.box((.5, .4, .5), (0, 2.9, -.6), DARK, bevel=.05)
-biped('digger', 'dog', '#f0a030', '#3f5a80', hat=helmet('#ffd02a')); biped('digger2', 'rabbit', '#4a9ad8', '#3f4a66', hat=helmet('#f07a24'))
+human('digger', '#c98a5a', '#2a1a14', '#f0a030', '#3f5a80', hat='helmet', hatc='#ffd02a', beard='#2a1a14', wide=1.15); human('digger2', '#8a5432', '#1c1210', '#4a9ad8', '#3f4a66', 'tail', hat='helmet', hatc='#f07a24')
 m = Model('core', ground=False, ao=0); m.ball(1, (0, 0, 0), ('#ffb02a', '#fff4c0'), n=3, mat=GLOW); [m.ring(1.25 + .2 * i, .02, (0, 0, 0), '#ffe08a', r=(60 * i, 40 * i, 0), n=40, m=5, mat=GLOW, joint=rotor(0, 0, .4 * (1 if i % 2 else -1))) for i in range(3)]
 m = Model('dynamite', ground=False); [m.cyl(.09, .6, (x, -.3, z), '#e0402e', n=12) for x, z in ((0, .08), (.09, -.06), (-.09, -.06))]; m.ring(.18, .03, (0, 0, 0), '#2a2420', r=(90, 0, 0), n=16, m=5); m.tube([(0, .3, 0), (.05, .42, 0), (0, .52, .04)], .015, '#c8b088', n=5); m.ball(.06, (0, .54, .04), '#ffe06a', mat=GLOW, n=1)
 m = Model('puff', ground=False, ao=0); m.ball(.3, (0, 0, 0), '#ffffff', lumps=.15, mat=GLOW)

@@ -119,14 +119,14 @@ func _rock(calm: float) -> void:
 			var at := out * (WIDE + (0.25 if inside else -0.25)) + Vector3(0, minf(bottom, -STEP + 0.12) if not inside else bottom, 0)
 			var turn := a + PI if inside else a
 			var shape: String = ("lump" if l in [0, 1, 6] else "block") + str(1 + h % 2)
-			put(shape, at, turn, 1.16, Color(0, 0, 0.1 if l >= 5 else 0.0, 0), c.lightened(0.05 * (h % 4)).darkened(0.06 * (s % 2)))
+			put(shape, at, turn, 1.16, Color(0, 0, 0.1 if l >= 5 else 0.0, 0), c.lightened(0.025 * (h % 3)))
 			var to := -out if inside else out
-			if h % 4 == 0:
+			if h % 7 == 0:
 				var b := Basis(Vector3.UP, turn) * Basis(Vector3.RIGHT, 1.15)
 				put_t(ore, Transform3D(b.scaled(Vector3.ONE * (0.95 + 0.1 * (h % 5))), at + to * 0.42 + Vector3(0, 0.45 + 0.03 * (h % 9), 0)), Color(0, 0, 0.12 + 0.12 * sin(_clock * 2.0 + h % 7) * calm, 0))
-			elif h % 5 == 1 and l >= 3:
+			elif h % 11 == 1 and l >= 3:
 				put("seam", at + to * 0.12, turn, 1.1, Color(0, 0, 0.15 * sin(_clock * 2.4 + i) * calm, 0), Color(game.cfg.layers[l].tint))
-			elif h % 7 == 2 and l < 2:
+			elif h % 17 == 2 and l < 2:
 				put("bone" if h % 2 else "shellfossil", at + to * 0.62 + Vector3(0, 0.6, 0), turn, 0.9)
 	# The floor of the shaft, a little different on each level.
 	var c := Color(ROCK[here])
@@ -149,14 +149,14 @@ func _surface(calm: float) -> void:
 	if y > 9.0:
 		return
 	put("land", Vector3(0, y, 0), yaw, 1.0)
-	for i in 46:
+	for i in 16:
 		var a := i * 2.17
-		var r := WIDE + 1.3 + 0.2 * i
+		var r := WIDE + 1.6 + 0.5 * i
 		var p := Vector3(sin(a) * r, y, cos(a) * r)
 		if p.dot(cam.basis.z) < -1.0:
-			put(["tree", "bush", "flower", "pine", "grass", "hut", "grass", "rock"][i % 8] if i != 8 else "crane", p, a if i != 8 else a + PI, [1.5, 1.1, 1.0, 1.7, 1.2, 1.2, 1.2, 0.9][i % 8], Color(i, 0, 0, 0))
-	for i in 7:
-		var a := i * 0.9 + _clock * 0.012 * calm
+			put(["tree", "bush", "pine", "hut"][i % 4] if i != 8 else "crane", p, a if i != 8 else a + PI, [1.5, 1.1, 1.7, 1.2][i % 4], Color(i, 0, 0, 0))
+	for i in 4:
+		var a := i * 1.57 + _clock * 0.012 * calm
 		var p := Vector3(sin(a) * 21.0, y + 6.5 + i % 3 * 1.5, cos(a) * 21.0)
 		if not hides(p):
 			put("cloud", p, a, 2.6)
