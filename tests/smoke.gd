@@ -13,6 +13,26 @@ func _ready() -> void:
 		main._open_tab(t)
 		main._refresh()
 		await get_tree().process_frame
+	main._queue.clear()
+	main._close_popup()
+	var deep: int = main.game.stratum
+	for i in 600:
+		main._process(0.1)
+		main.world._process(0.1)
+		if i % 9 == 0:
+			main._queue.clear()
+			main._close_popup()
+			await get_tree().process_frame
+	ok = ok and main.game.stratum > deep and main.game.machines.levels.size() > 0
+	main.air._gift = {}
+	main.air.bring_gift()
+	ok = ok and main.air.touch(main.air.gift_place())
+	main.set_speed(4)
+	main.set_speed(1)
+	BT.settings.set_value("reduced_motion", true)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	BT.settings.set_value("reduced_motion", false)
 	main._use_dynamite()
 	main._ask_return()
 	await get_tree().process_frame

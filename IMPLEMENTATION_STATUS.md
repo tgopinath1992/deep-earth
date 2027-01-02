@@ -1,6 +1,6 @@
 # Implementation status
 
-Milestone: **Vertical slice, 0.1.0** (2027-01-01)
+Milestone: **Vertical slice, 0.2.0** (2027-01-02)
 
 | Area | State |
 |---|---|
@@ -9,6 +9,7 @@ Milestone: **Vertical slice, 0.1.0** (2027-01-01)
 | 5 upgrades, 5 machines, 8 workshop parts, heat and cooling | Done |
 | 16 museum finds with facts | Done |
 | 18 goals, 12 achievements, return with core crystals | Done |
+| Autopilot, three speeds, a crystal to catch, moving machines, drips and gas | Done |
 | Offline progress, damaged-save recovery | Done |
 | English and Tamil | Done; Tamil needs a native read-through |
 | Accessibility options | Done; not tested with a screen reader |

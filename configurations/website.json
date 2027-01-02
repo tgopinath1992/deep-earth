@@ -34,12 +34,12 @@
     },
     {
       "src": "/games/deep-earth/screen-phone.jpg",
-      "alt": "Deep Earth on a phone, in the transition zone",
+      "alt": "The drill rig in the blue crystals of the transition zone, with the machines list, on a phone",
       "kind": "phone"
     },
     {
       "src": "/games/deep-earth/screen-phone-2.jpg",
-      "alt": "Deep Earth on a phone, in the outer core",
+      "alt": "Drilling through the liquid iron of the outer core, with the museum open, on a phone",
       "kind": "phone"
     }
   ],
@@ -50,10 +50,11 @@
   "sourceUrl": "https://github.com/tgopinath1992/deep-earth",
   "supportUrl": "https://github.com/tgopinath1992/deep-earth/issues/new/choose",
   "privacyUrl": "/privacy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "releaseDate": "2027-01-01",
-  "updatedDate": "2027-01-01",
+  "updatedDate": "2027-01-02",
   "releaseNotes": [
+    "The rig can dig, blast, build and collect by itself, with 1×, 2× and 4× speed. Machines throw light and stones, water drips, gas glows, and a crystal to catch floats by.",
     "First playable version: the full dive from topsoil to the centre of the Earth."
   ],
   "playerMode": [
@@ -80,6 +81,7 @@
     "Eight parts to build from the ores you find",
     "A museum of 16 finds, each with a true fact",
     "English and Tamil",
+    "An autopilot you can switch on and off, and 1×, 2× and 4× speed",
     "Saves on your device, with no login"
   ],
   "howToPlay": [

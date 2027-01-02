@@ -42,5 +42,5 @@ func shot(path: String) -> void:
 	await get_tree().create_timer(0.25).timeout
 	main._queue.clear()
 	main._close_popup()
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 	get_viewport().get_texture().get_image().save_png(path)

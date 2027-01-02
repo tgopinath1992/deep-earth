@@ -39,6 +39,15 @@ var _wall := 0.0
 var _shown_coins := 0.0
 var _heading: Font
 var _save_enabled := true
+const SPEEDS := [1, 2, 4]
+const READ_WAIT := 14.0
+var air: BTLively
+var auto := true
+var speed := 1
+var _auto_wait := 1.0
+var _claim_wait := 0.0
+var _auto_button: Button
+var _speed_button: Button
 
 func _ready() -> void:
 	game = DeepEarthGame.new()
@@ -46,6 +55,10 @@ func _ready() -> void:
 	var data := save.read() if _save_enabled else {}
 	if not data.is_empty():
 		game.from_dict(data)
+		var shell: Dictionary = data.get("shell", {})
+		auto = bool(shell.get("auto", true))
+		speed = int(shell.get("speed", 1)) if int(shell.get("speed", 1)) in SPEEDS else 1
+		Engine.time_scale = speed
 	for s in ["dig", "break", "blast", "coin", "buy", "spark", "find", "layer", "cave"]:
 		BT.audio.register(s, "res://audio/%s.wav" % s)
 	_connect_game()
@@ -66,6 +79,7 @@ func _connect_game() -> void:
 			return
 		world.rock_broke(ore, n)
 		world.float_text("+" + BTNumber.short(coins), Vector2(world.size.x * 0.5, world.face - 120.0), Palette.GOLD, 34)
+		air.fly(Vector2(world.size.x * 0.5, world.face - 60.0), 4)
 		BT.audio.play("break", randf_range(0.92, 1.08), 0.8)
 		BT.haptics.pulse(18))
 	game.find_made.connect(func(id: String) -> void: _queue.append(_show_find.bind(id)))
@@ -106,6 +120,12 @@ func _build() -> void:
 		BT.audio.play("spark" if spark else "dig", randf_range(0.9, 1.12), 0.7)
 		BT.haptics.pulse(20 if spark else 8))
 	add_child(world)
+	air = BTLively.new()
+	air.coin = load("res://assets/ui/coin.webp")
+	air.gift_art = load("res://assets/ui/crystal.webp")
+	air.gifts = _save_enabled
+	add_child(air)
+	air.caught.connect(_caught)
 	_hud = Control.new()
 	_hud.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(_hud)
@@ -231,6 +251,7 @@ func _build_sheet() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 0)
 	_sheet.add_child(v)
+	_build_strip(v)
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -279,6 +300,85 @@ func _build_sheet() -> void:
 		b.resized.connect(func() -> void: dot.position = Vector2(b.size.x * 0.5 + 22, 6))
 		_badges[id] = dot
 
+func _build_strip(into: Control) -> void:
+	var m := MarginContainer.new()
+	for side in ["left", "right", "top"]:
+		m.add_theme_constant_override("margin_" + side, 16)
+	into.add_child(m)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	m.add_child(h)
+	_auto_button = BTUI.button("", Palette.line, Palette.ink, 23)
+	_speed_button = BTUI.button("", Palette.line, Palette.ink, 23)
+	for b in [_auto_button, _speed_button]:
+		b.custom_minimum_size.y = 62
+		b.size_flags_horizontal = SIZE_EXPAND_FILL
+		h.add_child(b)
+	_auto_button.pressed.connect(func() -> void:
+		auto = not auto
+		_paint_strip()
+		_store())
+	_speed_button.pressed.connect(func() -> void: set_speed(SPEEDS[(SPEEDS.find(speed) + 1) % SPEEDS.size()]))
+	_paint_strip()
+
+func set_speed(n: int) -> void:
+	speed = n
+	Engine.time_scale = n
+	_paint_strip()
+	_store()
+
+func _paint_strip() -> void:
+	for p in [[_auto_button, auto], [_speed_button, speed > 1]]:
+		for st in ["normal", "hover", "pressed"]:
+			p[0].add_theme_stylebox_override(st, BTUI.box(Palette.ORANGE if p[1] else Palette.line, 18, 8))
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			p[0].add_theme_color_override(c, Color.WHITE if p[1] else Palette.ink)
+	_auto_button.text = BT.t("auto.on" if auto else "auto.off")
+	_auto_button.accessibility_name = BT.t("auto.label") + ": " + _auto_button.text
+	_speed_button.text = "%s  %d×" % [BT.t("speed.label"), speed]
+
+## A crystal floats by now and then. Whoever catches it gets a minute of digging.
+func _caught(at: Vector2) -> void:
+	var v := game.stratum_value(mini(game.stratum, game.total_strata() - 1)) * 6.0
+	game.wallet.add("coins", v)
+	air.fly(at, 14)
+	BT.audio.play("find")
+	_toast(BT.t("gift.got", {"n": BTNumber.short(v)}))
+
+func _input(event: InputEvent) -> void:
+	if air and _overlay == null and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and air.touch(event.position):
+		get_viewport().set_input_as_handled()
+
+## The autopilot digs, blasts, builds and collects. Going back to the surface stays your decision.
+func _auto_step() -> void:
+	world.dig_with_key()
+	if game.dynamite_wait <= 0.0 and not game.at_centre:
+		_use_dynamite()
+	if _mission.visible and game.missions.is_ready(game.stats):
+		_claim_wait += 0.35 / speed
+		if _claim_wait > 4.0:
+			_claim_wait = 0.0
+			_claim()
+	for p in game.cfg.parts:
+		if game.craft(p.id):
+			BT.audio.play("buy")
+			return
+	var coins := game.wallet.get_amount("coins")
+	var best := ""
+	var cost := INF
+	for levels in [game.upgrades, game.machines]:
+		for id in levels.defs:
+			if levels.is_maxed(id) or (levels == game.machines and not game.machine_unlocked(id)):
+				continue
+			if levels.next_cost(id) < cost:
+				cost = levels.next_cost(id)
+				best = id
+	if best != "" and cost <= coins * 0.5:
+		if game.machines.defs.has(best):
+			game.buy_machine(best, 1)
+		else:
+			game.buy_upgrade(best, 1)
+
 func _layout() -> void:
 	if world == null:
 		return
@@ -308,6 +408,9 @@ func _layout() -> void:
 	sheet_style.content_margin_bottom = bottom
 	_sheet.add_theme_stylebox_override("panel", sheet_style)
 	_hud.size = world.size
+	air.position = world.position
+	air.size = world.size
+	air.purse = Vector2(50, 50 + inset)
 	var money := _hud.get_node("Money") as Control
 	var where := _hud.get_node("Where") as Control
 	money.position = Vector2(14, 14 + inset)
@@ -344,9 +447,17 @@ func _process(delta: float) -> void:
 		_came_back(minf(away, _offline_cap()))
 	elif _overlay == null:
 		game.tick(minf(delta, 0.25))
+		if auto:
+			_auto_wait -= delta
+			if _auto_wait <= 0.0:
+				_auto_wait = 0.35
+				_auto_step()
 	_ui_wait -= delta
 	if _ui_wait <= 0.0:
 		_ui_wait = 0.1
+		air.kind = "motes" if game.layer() < 2 else "sparks"
+		air.color = Color(game.cfg.layers[game.layer()].tint).lerp(Color.WHITE, 0.35)
+		air.rays = 0.0
 		_refresh()
 	_shown_coins = lerpf(_shown_coins, game.wallet.get_amount("coins"), 1.0 - exp(-delta * 12.0))
 	_coins.text = BTNumber.short(maxf(_shown_coins, 0.0))
@@ -743,6 +854,14 @@ func _popup(art: Texture2D, small: String, title: String, text: String, buttons:
 		if first == null:
 			first = btn
 	first.grab_focus.call_deferred()
+	# With the autopilot on, a pop-up that only says something closes by itself.
+	if auto and buttons.size() == 1:
+		var mine := _overlay
+		var wait := p.create_tween().set_ignore_time_scale()
+		wait.tween_interval(READ_WAIT)
+		wait.tween_callback(func() -> void:
+			if mine == _overlay and auto:
+				first.pressed.emit())
 	if BT.motion():
 		p.scale = Vector2.ONE * 0.9
 		p.modulate.a = 0.0
@@ -828,12 +947,18 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		world.dig_with_key()
 	elif key == KEY_B:
 		_use_dynamite()
+	elif key == KEY_A:
+		_auto_button.pressed.emit()
+	elif key == KEY_S:
+		_speed_button.pressed.emit()
 	elif key >= KEY_1 and key <= KEY_5:
 		_open_tab(TABS[key - KEY_1])
 
 func _store() -> void:
 	_save_wait = 10.0
-	if _save_enabled and not save.write(game.to_dict()):
+	var data := game.to_dict()
+	data["shell"] = {"auto": auto, "speed": speed}
+	if _save_enabled and not save.write(data):
 		push_warning("Could not save: " + save.last_error)
 
 func _notification(what: int) -> void:

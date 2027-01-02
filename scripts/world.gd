@@ -301,6 +301,8 @@ func _draw_behind() -> void:
 				continue
 			var lit := 0.45 + 0.55 * exp(-Vector2(x - size.x * 0.5, y - face).length() / 260.0)
 			_sprite(_behind, _textures[ore], Vector2(x, y), 46.0 + h % 22, Color(lit, lit, lit, 0.95))
+	if BT.motion():
+		_life()
 	var i := 0
 	for m in game.cfg.machines:
 		if game.machines.level(m.id) > 0:
@@ -311,8 +313,38 @@ func _draw_behind() -> void:
 				var tint := Color(game.cfg.layers[game.layer()].tint)
 				_behind.draw_arc(at, 58.0, 0, TAU, 40, Color(tint, 0.5), 3.0, true)
 				var bob := sin(_time * 9.0 + i) * 2.5 if BT.motion() else 0.0
-				_sprite(_behind, _textures[m.id], at + Vector2(0, bob), 94.0)
+				# Each machine throws light and little stones while it works.
+				if BT.motion():
+					var turn := _time * (2.0 + 0.3 * i) * side
+					for k in 3:
+						_behind.draw_arc(at, 52.0, turn + k * TAU / 3.0, turn + k * TAU / 3.0 + 0.7, 10, Color(tint.lerp(Color.WHITE, 0.4), 0.85), 4.0, true)
+					for k in 4:
+						var u := fmod(_time * 0.9 + k * 0.25 + i * 0.13, 1.0)
+						_behind.draw_circle(at + Vector2(-side * (50.0 + 42.0 * u), -28.0 * sin(u * PI) + 34.0 * u), 4.5 * (1.0 - u), Color(tint.lerp(Color.WHITE, 0.3), 1.0 - u))
+				_sprite(_behind, _textures[m.id], at + Vector2(0, bob), 94.0 + (2.0 * sin(_time * 7.0 + i) if BT.motion() else 0.0))
 		i += 1
+
+## Water drips high up, gas and glowing bubbles rise further down.
+func _life() -> void:
+	var l := game.layer()
+	var tint := Color(game.cfg.layers[l].tint)
+	for k in 10:
+		var x := size.x * (0.06 + 0.88 * fmod(k * 0.3819, 1.0))
+		if absf(x - size.x * 0.5) < _shaft() + 12.0:
+			continue
+		var u := fmod(_time * (0.16 + 0.02 * (k % 4)) + k * 0.217, 1.0)
+		if l < 2:
+			_behind.draw_circle(Vector2(x, size.y * (0.25 + 0.7 * u * u)), 3.5, Color(0.6, 0.85, 1.0, 0.65 * (1.0 - u)))
+		else:
+			var p := Vector2(x + sin(u * 9.0 + k) * 16.0, size.y * (1.0 - 0.75 * u))
+			_sprite(_behind, _glow, p, 50.0 * (1.0 - 0.4 * u), Color(tint.lerp(Color(1.0, 0.7, 0.3), 0.5), 0.5 * sin(u * PI)))
+			_behind.draw_circle(p, 4.0 * (1.0 - u * 0.5), Color(1.0, 0.9, 0.6, 0.8 * sin(u * PI)))
+	# The lamp of the rig sweeps over the rock.
+	var at := Vector2(size.x * 0.5, face - 10.0)
+	var turn := PI * 0.5 + 0.55 * sin(_time * 0.7)
+	for s in [-1.0, 1.0]:
+		var a: float = turn + s * 0.5
+		_behind.draw_colored_polygon(PackedVector2Array([at, at + Vector2.from_angle(a - 0.16) * 330.0, at + Vector2.from_angle(a + 0.16) * 330.0]), Color(1.0, 0.93, 0.7, 0.07))
 
 func _draw_front() -> void:
 	if game.at_centre:
