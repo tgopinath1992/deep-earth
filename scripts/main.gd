@@ -78,8 +78,8 @@ func _connect_game() -> void:
 		if _busy_offline:
 			return
 		world.rock_broke(ore, n)
-		world.float_text("+" + BTNumber.short(coins), Vector2(world.size.x * 0.5, world.face - 120.0), Palette.GOLD, 34)
-		air.fly(Vector2(world.size.x * 0.5, world.face - 60.0), 4)
+		world.float_text("+" + BTNumber.short(coins), Vector3(0, 3.6, 0), Palette.GOLD, 34)
+		air.fly(world.spot(Vector3(0, 2.0, 0)), 4)
 		BT.audio.play("break", randf_range(0.92, 1.08), 0.8)
 		BT.haptics.pulse(18))
 	game.find_made.connect(func(id: String) -> void: _queue.append(_show_find.bind(id)))
@@ -116,6 +116,7 @@ func _build() -> void:
 	theme.default_font_size = 24
 	world = World.new()
 	world.game = game
+	world.font = _heading
 	world.dug.connect(func(spark: bool) -> void:
 		BT.audio.play("spark" if spark else "dig", randf_range(0.9, 1.12), 0.7)
 		BT.haptics.pulse(20 if spark else 8))

@@ -27,6 +27,13 @@ func _ready() -> void:
 	main.air._gift = {}
 	main.air.bring_gift()
 	ok = ok and main.air.touch(main.air.gift_place())
+	# The view turns when it is dragged.
+	var yaw: float = main.world.yaw
+	main.world.press(Vector2(20, 300))
+	main.world.move(Vector2(60, 300))
+	main.world.move(Vector2(150, 305))
+	main.world.release(Vector2(150, 305))
+	ok = ok and absf(main.world.yaw - yaw) > 0.1 and main.world.has_turned
 	main.set_speed(4)
 	main.set_speed(1)
 	BT.settings.set_value("reduced_motion", true)

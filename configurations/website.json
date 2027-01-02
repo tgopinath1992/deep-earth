@@ -24,22 +24,22 @@
   "screenshots": [
     {
       "src": "/games/deep-earth/screen-desktop.jpg",
-      "alt": "The drill rig in the blue crystals of the transition zone, with the machines list",
+      "alt": "An orange drilling rig in a round pit under a green meadow",
       "kind": "desktop"
     },
     {
       "src": "/games/deep-earth/screen-desktop-2.jpg",
-      "alt": "Drilling through the liquid iron of the outer core, with the museum open",
+      "alt": "The rig with its machines between deep blue rocks",
       "kind": "desktop"
     },
     {
       "src": "/games/deep-earth/screen-phone.jpg",
-      "alt": "The drill rig in the blue crystals of the transition zone, with the machines list, on a phone",
+      "alt": "An orange drilling rig in a round pit under a green meadow, on a phone",
       "kind": "phone"
     },
     {
       "src": "/games/deep-earth/screen-phone-2.jpg",
-      "alt": "Drilling through the liquid iron of the outer core, with the museum open, on a phone",
+      "alt": "The rig with its machines between deep blue rocks, on a phone",
       "kind": "phone"
     }
   ],
@@ -50,10 +50,11 @@
   "sourceUrl": "https://github.com/tgopinath1992/deep-earth",
   "supportUrl": "https://github.com/tgopinath1992/deep-earth/issues/new/choose",
   "privacyUrl": "/privacy",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "releaseDate": "2027-01-01",
   "updatedDate": "2027-01-02",
   "releaseNotes": [
+    "The shaft is now real 3D, cut open so you can look in. Turn it with your finger and watch every machine work.",
     "The rig can dig, blast, build and collect by itself, with 1×, 2× and 4× speed. Machines throw light and stones, water drips, gas glows, and a crystal to catch floats by.",
     "First playable version: the full dive from topsoil to the centre of the Earth."
   ],
@@ -75,6 +76,7 @@
     "Desktop"
   ],
   "features": [
+    "Real 3D: drag to turn the view, pinch or scroll to come closer",
     "Eight real layers of the Earth, with true depths and temperatures",
     "Glowing weak spots and dynamite for active play",
     "Five machines that keep digging while you are away",

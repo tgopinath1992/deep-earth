@@ -33,5 +33,5 @@ Godot 4.7.2. Everything also runs in GitHub Actions or a Codespace.
 - `addons/bt_engine`: the shared engine, pinned by `engine.lock`. Change it in its own repository.
 
 Branches: `feature/*` and `fix/*` into `develop`, then `main`.
-In the game, A switches the autopilot and S changes the speed.
+In the game, A switches the autopilot and S changes the speed. Drag to turn the 3D view. The models are made by `tools/build_models.py` (Blender, `-b --factory-startup -P`) into `assets/models.bin`.
 

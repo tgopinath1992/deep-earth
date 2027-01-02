@@ -13,12 +13,16 @@ func _ready() -> void:
 		await shot("%s/screen-%s.png" % [out, s[0]])
 		await setup(163, "museum", {"mole": 60, "hammer": 41, "laser": 30, "thumper": 22, "plasma": 9})
 		await shot("%s/screen-%s-2.png" % [out, s[0]])
+		await setup(0, "rig", {"mole": 1})
+		await shot("%s/screen-%s-3.png" % [out, s[0]])
+		await setup(58, "machines", {"mole": 12, "hammer": 4})
+		await shot("%s/screen-%s-4.png" % [out, s[0]])
 	get_tree().quit()
 
 func setup(stratum: int, tab: String, machines: Dictionary) -> void:
 	var g: DeepEarthGame = main.game
-	g.wallet.from_dict({"coins": 4.2e6 if stratum < 150 else 8.8e9, "crystals": 24})
-	g.upgrades.from_dict({"pick": 31, "drill": 34, "cart": 18, "scanner": 5, "cooling": 15})
+	g.wallet.from_dict({"coins": 4.2e6 if stratum > 10 and stratum < 150 else (8.8e9 if stratum > 10 else 300.0), "crystals": 24})
+	g.upgrades.from_dict({"pick": 31, "drill": 34, "cart": 18, "scanner": 5, "cooling": 15} if stratum > 10 else {"pick": 2})
 	g.machines.from_dict(machines)
 	g.missions.index = 13 if stratum < 150 else 16
 	g.stats.values["deepest"] = stratum
@@ -29,8 +33,10 @@ func setup(stratum: int, tab: String, machines: Dictionary) -> void:
 			g.finds[f.id] = true
 	main._open_tab(tab)
 	main.world.scroll = main.world._target()
+	main.world.has_turned = true
 	for i in 30:
-		g.damage = minf(g.damage, g.max_hp() * 0.7)
+		g.damage = minf(g.damage, g.max_hp() * 0.5)
+		g.stratum = stratum
 		await get_tree().process_frame
 
 func shot(path: String) -> void:

@@ -36,8 +36,6 @@ d.rectangle((0, split, 262, body.height), fill=255); d.rectangle((762, split, ri
 body = Image.composite(body, Image.new("RGBA", body.size), mask)
 cone = rig.crop((265, split, 759, rig.height))
 k = 0.42
-save(body.resize((round(body.width*k), round(body.height*k)), Image.LANCZOS), "rig/body.webp", 92)
-save(cone.resize((round(cone.width*k), round(cone.height*k)), Image.LANCZOS), "rig/cone.webp", 92)
 
 tip = rig.crop((265, 866, 759, rig.height)); tip.thumbnail((180, 180), Image.LANCZOS)
 sq = Image.new("RGBA", (192, 192)); sq.alpha_composite(tip, ((192-tip.width)//2, (192-tip.height)//2)); save(sq, "ui/drill.webp")

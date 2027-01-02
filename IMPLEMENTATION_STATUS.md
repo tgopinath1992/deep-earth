@@ -1,6 +1,6 @@
 # Implementation status
 
-Milestone: **Vertical slice, 0.2.0** (2027-01-02)
+Milestone: **Vertical slice, 0.3.0** (2027-01-02)
 
 | Area | State |
 |---|---|
@@ -9,6 +9,7 @@ Milestone: **Vertical slice, 0.2.0** (2027-01-02)
 | 5 upgrades, 5 machines, 8 workshop parts, heat and cooling | Done |
 | 16 museum finds with facts | Done |
 | 18 goals, 12 achievements, return with core crystals | Done |
+| The shaft in 3D, turned with a finger, models from our own Blender script | Done |
 | Autopilot, three speeds, a crystal to catch, moving machines, drips and gas | Done |
 | Offline progress, damaged-save recovery | Done |
 | English and Tamil | Done; Tamil needs a native read-through |

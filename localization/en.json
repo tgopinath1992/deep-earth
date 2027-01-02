@@ -1,4 +1,5 @@
 {
+ "hint.turn": "Drag to turn",
  "app.name": "Deep Earth",
  "ui.level": "Level {n}",
  "ui.owned": "{n} owned",
