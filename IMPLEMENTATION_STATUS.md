@@ -15,7 +15,7 @@ Milestone: **Vertical slice, 0.1.0** (2027-01-01)
 | Art and sound | Done for the slice, with originals and screenshots; no trailer |
 | Web and debug APK builds | Pass in GitHub Actions |
 | Release AAB | Dry run passes with a throwaway key |
-| Website | Listing in `configurations/website.json`; preview only until approved |
+| Website | Listing in `configurations/website.json`; live at games.baniantreee.com/games/deep-earth since 2027-01-02 |
 | Testing on real phones | **Not done** |
 | Play Store release (signing key, privacy policy, listing) | Not started |
 | iOS | Export preset only. Needs a paid Apple Developer account to sign |
